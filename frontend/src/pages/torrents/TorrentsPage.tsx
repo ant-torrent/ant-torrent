@@ -11,6 +11,7 @@ import { refreshServer } from '@/hooks/useTorrentPolling'
 import { splitTags } from '@/utils/misc'
 import { useTorrentFilters, UNCATEGORIZED, UNTAGGED } from '@/hooks/useTorrentFilters'
 import { useServerTaxonomy } from '@/hooks/useServerTaxonomy'
+import { useIsMobile } from '@/hooks/useIsMobile'
 import { TORRENT_FILTER_KEYS, torrentFilterI18nKey, type TorrentFilterKey } from '@/services/status'
 import type { Torrent } from '@/services/types'
 import { DEFAULT_VISIBLE_KEYS, DEFAULT_ORDER, buildColumns } from './columns'
@@ -18,11 +19,13 @@ import ColumnSettings from './ColumnSettings'
 import TorrentDetailDrawer from './TorrentDetailDrawer'
 import AddTorrentModal from './AddTorrentModal'
 import { TorrentContextMenu } from './TorrentContextMenu'
+import TorrentsMobileView from './TorrentsMobileView'
 
 export default function TorrentsPage() {
   const { t } = useTranslation()
   const { message, modal } = App.useApp()
   const navigate = useNavigate()
+  const isMobile = useIsMobile()
 
   const serverData = useTorrentStore((s) => s.serverData)
   const torrentColumns = useAppStore((s) => s.torrentColumns)
@@ -164,6 +167,46 @@ export default function TorrentsPage() {
           </Button>
         </Empty>
       </Card>
+    )
+  }
+
+  if (isMobile) {
+    return (
+      <>
+        <TorrentsMobileView
+          key={activeServerId ?? 'none'}
+          servers={servers}
+          activeServer={activeServer}
+          activeServerId={activeServerId}
+          onSelectServer={setActiveServerId}
+          serverError={currentData?.error}
+          serverState={currentData?.server}
+          onRetryServer={() => activeServerId && void refreshServer(activeServerId)}
+          onOpenSettings={() => navigate('/settings/qbittorrent')}
+          totalCount={torrents.length}
+          filteredTorrents={filteredTorrents}
+          filters={filters}
+          setFilters={setFilters}
+          categories={taxonomy.categories}
+          tags={taxonomy.tags}
+          trackerDomains={trackerDomains}
+          caps={caps}
+          selectedRowKeys={selectedRowKeys}
+          setSelectedRowKeys={setSelectedRowKeys}
+          onBatchAction={handleBatchAction}
+          onOpenAdd={() => setAddModalOpen(true)}
+          onOpenDetail={setDrawerTorrent}
+          onRefreshTaxonomy={taxonomy.refresh}
+        />
+
+        {/* Detail Drawer */}
+        <TorrentDetailDrawer torrent={drawerTorrent} onClose={() => setDrawerTorrent(null)} />
+
+        {/* Add Torrent Modal */}
+        {activeServer && (
+          <AddTorrentModal open={addModalOpen} onClose={() => setAddModalOpen(false)} server={activeServer} />
+        )}
+      </>
     )
   }
 

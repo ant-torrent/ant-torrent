@@ -285,6 +285,21 @@
       "dragHint": "Drag to reorder",
       "selectAll": "Select all",
       "deselectAll": "Deselect all"
+    },
+    "mobile": {
+      "filter": "Filter",
+      "filterTitle": "Filters",
+      "done": "Done",
+      "back": "Back",
+      "select": "Select",
+      "cancelSelect": "Cancel",
+      "more": "More",
+      "sortBy": "Sort by",
+      "sortAsc": "Ascending",
+      "sortDesc": "Descending",
+      "batchBar": "Batch actions",
+      "countTotal": "{{count}} total",
+      "countFiltered": "{{shown}} / {{total}}"
     }
   },
   "rss": {

@@ -1,4 +1,4 @@
-import { KeyOutlined, LogoutOutlined, MenuFoldOutlined, MenuUnfoldOutlined, UserOutlined } from '@ant-design/icons'
+import { KeyOutlined, LogoutOutlined, MenuFoldOutlined, MenuOutlined, MenuUnfoldOutlined, UserOutlined } from '@ant-design/icons'
 import { Avatar, Button, Dropdown, Layout, Space, Tooltip, Typography, theme as antdTheme } from 'antd'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router-dom'
@@ -12,9 +12,16 @@ import { useAuthStore } from '@/stores/authStore'
 interface HeaderBarProps {
   collapsed: boolean
   onToggleCollapse: () => void
+  isMobile: boolean
+  onOpenMobileNav: () => void
 }
 
-export default function HeaderBar({ collapsed, onToggleCollapse }: HeaderBarProps) {
+export default function HeaderBar({
+  collapsed,
+  onToggleCollapse,
+  isMobile,
+  onOpenMobileNav,
+}: HeaderBarProps) {
   const { t } = useTranslation()
   const location = useLocation()
   const navigate = useNavigate()
@@ -30,28 +37,41 @@ export default function HeaderBar({ collapsed, onToggleCollapse }: HeaderBarProp
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: '0 20px',
+        padding: isMobile ? '0 12px' : '0 20px',
+        paddingLeft: isMobile ? 'max(12px, env(safe-area-inset-left, 0px))' : 20,
+        paddingRight: isMobile ? 'max(12px, env(safe-area-inset-right, 0px))' : 20,
         borderBottom: `1px solid ${token.colorSplit}`,
         position: 'sticky',
         top: 0,
         zIndex: 10,
+        gap: 8,
       }}
     >
-      <Space size={12}>
-        <Tooltip title={collapsed ? t('header.expand') : t('header.collapse')}>
+      <Space size={isMobile ? 8 : 12} style={{ minWidth: 0 }}>
+        {isMobile ? (
           <Button
             type="text"
-            icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
-            onClick={onToggleCollapse}
+            icon={<MenuOutlined />}
+            aria-label={t('header.expand')}
+            onClick={onOpenMobileNav}
           />
-        </Tooltip>
+        ) : (
+          <Tooltip title={collapsed ? t('header.expand') : t('header.collapse')}>
+            <Button
+              type="text"
+              icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+              aria-label={collapsed ? t('header.expand') : t('header.collapse')}
+              onClick={onToggleCollapse}
+            />
+          </Tooltip>
+        )}
         {titleKey && (
-          <Typography.Title level={5} style={{ margin: 0 }}>
+          <Typography.Title level={5} style={{ margin: 0, whiteSpace: 'nowrap' }}>
             {t(titleKey)}
           </Typography.Title>
         )}
       </Space>
-      <Space size={16}>
+      <Space size={isMobile ? 8 : 16} style={{ flexShrink: 0 }}>
         <LangSwitch />
         <ThemeSwitch />
         {/* 用户菜单：当前登录用户 + 修改密码（跳应用设置账号 tab）+ 退出登录 */}
@@ -77,7 +97,7 @@ export default function HeaderBar({ collapsed, onToggleCollapse }: HeaderBarProp
         >
           <Space size={8} style={{ cursor: 'pointer' }}>
             <Avatar size="small" icon={<UserOutlined />} />
-            {username && <Typography.Text>{username}</Typography.Text>}
+            {!isMobile && username && <Typography.Text>{username}</Typography.Text>}
           </Space>
         </Dropdown>
       </Space>

@@ -127,7 +127,7 @@ export function TrackersTab({ torrent, trackers, onReload, readOnly = false }: P
   return (
     <>
       {!readOnly && (
-        <Space style={{ marginBottom: 12 }}>
+        <Space wrap style={{ marginBottom: 12 }}>
           <Button size="small" type="primary" icon={<PlusOutlined />} onClick={openAdd}>
             {t('torrents.trackers.add')}
           </Button>
@@ -145,6 +145,7 @@ export function TrackersTab({ torrent, trackers, onReload, readOnly = false }: P
         rowKey="url"
         size="small"
         pagination={false}
+        scroll={{ x: 'max-content' }}
         rowSelection={readOnly ? undefined : rowSelection}
         columns={[
           { title: 'URL', dataIndex: 'url', key: 'url', ellipsis: true },

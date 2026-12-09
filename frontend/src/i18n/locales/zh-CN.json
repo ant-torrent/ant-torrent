@@ -285,6 +285,21 @@
       "dragHint": "拖拽调整顺序",
       "selectAll": "全选",
       "deselectAll": "取消全选"
+    },
+    "mobile": {
+      "filter": "筛选",
+      "filterTitle": "筛选条件",
+      "done": "完成",
+      "back": "返回",
+      "select": "多选",
+      "cancelSelect": "取消",
+      "more": "更多",
+      "sortBy": "排序字段",
+      "sortAsc": "升序",
+      "sortDesc": "降序",
+      "batchBar": "批量操作栏",
+      "countTotal": "共 {{count}} 个",
+      "countFiltered": "显示 {{shown}} / {{total}}"
     }
   },
   "rss": {
